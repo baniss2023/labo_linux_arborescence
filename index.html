@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Labo-lecture - manipulation d'une arborescence de répertoires et fichiers sous Linux</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="style_print.css" media="print" rel="stylesheet"/>
+<link href="unified_style.css" rel="stylesheet"/>
+<script defer src="script.js"></script>
+<script defer src="unified_script.js"></script>
+</head>
+<body id="top">
+<a aria-label="Retour en haut" class="back-to-top" href="#top">↑</a>
+<main class="document">
+<header class="document-header">
+<section aria-label="En-tête du cours" class="course-banner">
+<div class="banner-left">
+<div class="banner-photo-wrap"><img alt="Anis Ghaieb" class="banner-photo" src="img/anis.png"/></div>
+<div class="banner-left-info">
+<p class="banner-name">Anis Ghaieb</p>
+<p class="banner-email">baniss2002@gmail.com</p>
+</div>
+</div>
+<div class="banner-center">
+<p class="banner-course">
+<span class="banner-course-line">INSTALLATION ET GESTION D’ORDINATEURS</span>
+<span class="banner-course-line">LINUX - ARBORESCENCE ET FICHIERS</span>
+</p>
+</div>
+<div class="banner-right">
+<img alt="Collège Universel" class="banner-logo" src="img/college.png"/>
+<p class="banner-college"><span class="banner-college-main">Collège Universel</span><span class="banner-college-sub">Campus Montréal</span></p>
+</div>
+</section>
+<section aria-label="Équipe" class="team-panel">
+<div class="team-panel-head"><h2 class="team-panel-title">Equipe</h2></div>
+<div class="team-grid">
+<label class="team-field" for="teamMember1"><span class="team-label">Nom1 :</span><input autocomplete="off" class="team-member-input" id="teamMember1" placeholder="Nom de l’étudiant 1" type="text"/></label>
+<label class="team-field" for="teamMember2"><span class="team-label">Nom2 :</span><input autocomplete="off" class="team-member-input" id="teamMember2" placeholder="Nom de l’étudiant 2" type="text"/></label>
+<label class="team-field" for="teamMember3"><span class="team-label">Nom3 :</span><input autocomplete="off" class="team-member-input" id="teamMember3" placeholder="Nom de l’étudiant 3" type="text"/></label>
+<label class="team-field" for="teamMember4"><span class="team-label">Nom4 :</span><input autocomplete="off" class="team-member-input" id="teamMember4" placeholder="Nom de l’étudiant 4" type="text"/></label>
+</div>
+</section>
+<div aria-hidden="true" class="team-print-card" id="teamPrint"></div>
+<div class="document-hero">
+<figure class="content-figure hero-figure"><img alt="Illustration du chapitre" class="content-image hero-image" src="img/chap.png"/></figure>
+<p class="document-kicker">linux - lecture active et mise en pratique guidée</p>
+<h1 class="document-title">Labo-lecture : manipulation d’une arborescence de répertoires et fichiers sous Linux</h1>
+<p class="document-intro">Dans ce labo-lecture, vous allez pratiquer la création d’une arborescence, la création et la modification de fichiers texte, le renommage, le déplacement et la suppression d’éléments directement depuis le terminal Linux. La progression suit les notions du TP source : on commence par préparer un dossier de travail sûr, on construit ensuite la structure <strong>ProjetLinux</strong>, puis on manipule les fichiers et les répertoires avant de terminer par un exercice guidé de synthèse sur une nouvelle structure. Chaque étape importante doit être vérifiée par une capture.</p>
+</div>
+<section aria-label="Vue d’ensemble du labo" class="document-overview">
+<div class="overview-panel">
+<h2 class="overview-title">table des matières</h2>
+<nav aria-label="Table des matières du labo" class="toc-nav">
+<ul class="toc-list">
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-1">Partie 1 — Préparation du dossier de travail</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-2">Partie 2 — Créer et vérifier l’arborescence de base</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-3">Partie 3 — Créer, écrire et afficher un fichier texte</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-4">Partie 4 — Renommer et déplacer des éléments</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-5">Partie 5 — Supprimer correctement des fichiers et des dossiers</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-6">Partie 6 — Exercice guidé de synthèse</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-7">Partie 7 — Recherche pratique guidée</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-8">Partie 8 — Bilan final</a></li>
+<li class="toc-item toc-level-1"><a class="toc-link" href="#partie-qcm">QCM de validation</a></li>
+<li class="toc-item toc-level-1 toc-item-export"><a class="toc-link" href="#export">Exportation en PDF</a></li>
+</ul>
+</nav>
+</div>
+<div class="overview-panel">
+<h2 class="overview-title">objectifs de la leçon</h2>
+<ul class="goal-list">
+<li>Créer une arborescence de dossiers sous Linux à l’aide du terminal.</li>
+<li>Ajouter, modifier et afficher le contenu d’un fichier texte.</li>
+<li>Renommer, déplacer et supprimer des fichiers ou des répertoires avec les bonnes commandes.</li>
+<li>Vérifier visuellement une structure avec <strong>ls -R</strong> ou <strong>tree</strong>.</li>
+<li>Réinvestir toutes les manipulations dans un mini-défi final structuré.</li>
+</ul>
+</div>
+</section>
+</header>
+
+<section class="part" id="partie-1">
+<div class="part-header"><h2 class="part-title">Partie 1 — Préparation du dossier de travail</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p1-s1">Créer un espace de travail sûr</h3>
+<div class="section-body">
+<p>Avant de manipuler des dossiers et des suppressions, préparez une racine de labo dédiée dans votre dossier personnel. Cela évite d’agir par erreur sur des fichiers importants et vous permet de refaire l’exercice proprement si nécessaire.</p>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">preparation_labo.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-setup-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~</div>
+<div class="code-content" id="linux-setup-1"><div class="line" data-copy="mkdir -p ~/Documents/Labo_Arborescence" data-help="Crée le dossier de travail. L’option -p évite une erreur si le dossier existe déjà." data-help-title="Créer le dossier de labo"><span class="line-no">1</span><span class="line-text"><span class="function">mkdir</span> <span class="param">-p</span> <span class="string">~/Documents/Labo_Arborescence</span></span></div><div class="line" data-copy="cd ~/Documents/Labo_Arborescence" data-help="Place le terminal dans le dossier où toutes les manipulations du labo seront faites." data-help-title="Se positionner dans le labo"><span class="line-no">2</span><span class="line-text"><span class="function">cd</span> <span class="string">~/Documents/Labo_Arborescence</span></span></div><div class="line" data-copy="pwd" data-help="Affiche le chemin courant pour vérifier que vous travaillez au bon endroit." data-help-title="Vérifier le chemin courant"><span class="line-no">3</span><span class="line-text"><span class="function">pwd</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="callout spaced-block"><strong>Rappel :</strong> dans tout ce labo, les commandes sont écrites pour Linux. Adaptez seulement le nom de votre dossier personnel si votre environnement l’exige.</div>
+<div class="proof callout spaced-block" data-proof-id="p1-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez votre terminal positionné dans <strong>~/Documents/Labo_Arborescence</strong> après l’exécution des commandes de préparation.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> expliquez brièvement pourquoi il est préférable d’utiliser un dossier de labo séparé avant d’exécuter des commandes de déplacement ou de suppression.<div class="answer-area"><textarea class="team-input answerbox-large" id="p1-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-2">
+<div class="part-header"><h2 class="part-title">Partie 2 — Créer et vérifier l’arborescence de base</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p2-s1">Construire la structure ProjetLinux</h3>
+<div class="section-body">
+<p>Le TP source propose deux manières de créer la structure de départ : une méthode détaillée, dossier par dossier, et une méthode condensée avec <strong>mkdir -p</strong>. Ici, on retient la méthode compacte, puis on vérifie le résultat avec <strong>ls -R</strong> et <strong>tree</strong> si la commande est disponible sur votre poste.</p>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">arborescence_base.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-tree-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-tree-1"><div class="line" data-copy="mkdir -p ProjetLinux/{Docs/{Cours,Exercices},Images/Screenshots,Archives}" data-help="Crée toute l’arborescence de base en une seule commande." data-help-title="Créer l’arborescence complète"><span class="line-no">1</span><span class="line-text"><span class="function">mkdir</span> <span class="param">-p</span> <span class="string">ProjetLinux/{Docs/{Cours,Exercices},Images/Screenshots,Archives}</span></span></div><div class="line" data-copy="ls -R ProjetLinux" data-help="Affiche récursivement le contenu du dossier pour confirmer que chaque sous-dossier existe." data-help-title="Vérifier récursivement avec ls"><span class="line-no">2</span><span class="line-text"><span class="function">ls</span> <span class="param">-R</span> <span class="string">ProjetLinux</span></span></div><div class="line" data-copy="tree ProjetLinux" data-help="Affiche une vue plus lisible de la structure si la commande tree est installée." data-help-title="Afficher la structure avec tree"><span class="line-no">3</span><span class="line-text"><span class="function">tree</span> <span class="string">ProjetLinux</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">ProjetLinux
+├── Archives
+├── Docs
+│   ├── Cours
+│   └── Exercices
+└── Images
+    └── Screenshots</pre></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>Point de vigilance :</strong> si <strong>tree</strong> n’est pas reconnu sur votre machine, utilisez au minimum <strong>ls -R ProjetLinux</strong> pour vérifier la structure.</div>
+<div class="proof callout spaced-block" data-proof-id="p2-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez la structure de base de <strong>ProjetLinux</strong> dans le terminal avec <strong>tree</strong> ou <strong>ls -R</strong>.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> quelle différence pratique voyez-vous entre une création dossier par dossier et une création en une seule commande avec <strong>mkdir -p</strong> ?<div class="answer-area"><textarea class="team-input answerbox-large" id="p2-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-3">
+<div class="part-header"><h2 class="part-title">Partie 3 — Créer, écrire et afficher un fichier texte</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p3-s1">Ajouter un fichier plan.txt dans Docs</h3>
+<div class="section-body">
+<p>Une fois l’arborescence prête, vous allez créer un fichier texte vide, y écrire une ligne et afficher son contenu. Ces manipulations vous font travailler trois opérations différentes : créer, modifier et lire un fichier.</p>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">fichier_plan.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-file-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-file-1"><div class="line" data-copy="touch ProjetLinux/Docs/plan.txt" data-help="Crée un fichier vide nommé plan.txt dans le dossier Docs." data-help-title="Créer un fichier vide"><span class="line-no">1</span><span class="line-text"><span class="function">touch</span> <span class="string">ProjetLinux/Docs/plan.txt</span></span></div><div class="line" data-copy="echo &quot;Liste des chapitres&quot; &gt; ProjetLinux/Docs/plan.txt" data-help="Écrit une ligne de texte dans le fichier. L’opérateur &gt; remplace le contenu existant." data-help-title="Écrire dans le fichier"><span class="line-no">2</span><span class="line-text"><span class="function">echo</span> <span class="string">"Liste des chapitres"</span> <span class="operator">&gt;</span> <span class="string">ProjetLinux/Docs/plan.txt</span></span></div><div class="line" data-copy="cat ProjetLinux/Docs/plan.txt" data-help="Affiche le contenu du fichier directement dans le terminal." data-help-title="Afficher le contenu du fichier"><span class="line-no">3</span><span class="line-text"><span class="function">cat</span> <span class="string">ProjetLinux/Docs/plan.txt</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">Liste des chapitres</pre></div>
+</div>
+</div>
+<div class="proof callout spaced-block" data-proof-id="p3-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez à la fois la commande <strong>cat ProjetLinux/Docs/plan.txt</strong> et le texte affiché dans le terminal.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> dans ce contexte, à quoi sert la commande <strong>cat</strong> et qu’est-ce que vous vérifiez grâce à elle ?<div class="answer-area"><textarea class="team-input answerbox-large" id="p3-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-4">
+<div class="part-header"><h2 class="part-title">Partie 4 — Renommer et déplacer des éléments</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p4-s1">Renommer plan.txt et Screenshots</h3>
+<div class="section-body">
+<p>La commande <strong>mv</strong> sert à la fois à renommer et à déplacer. On commence par deux renommages simples pour bien distinguer les deux usages.</p>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">renommer_et_deplacer.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-move-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-move-1"><div class="line" data-copy="mv ProjetLinux/Docs/plan.txt ProjetLinux/Docs/planification.txt" data-help="Renomme le fichier plan.txt en planification.txt sans le changer de dossier." data-help-title="Renommer un fichier"><span class="line-no">1</span><span class="line-text"><span class="function">mv</span> <span class="string">ProjetLinux/Docs/plan.txt</span> <span class="string">ProjetLinux/Docs/planification.txt</span></span></div><div class="line" data-copy="mv ProjetLinux/Images/Screenshots ProjetLinux/Images/Captures" data-help="Renomme le répertoire Screenshots en Captures." data-help-title="Renommer un répertoire"><span class="line-no">2</span><span class="line-text"><span class="function">mv</span> <span class="string">ProjetLinux/Images/Screenshots</span> <span class="string">ProjetLinux/Images/Captures</span></span></div><div class="line" data-copy="touch ProjetLinux/Images/Captures/image1.png" data-help="Crée un fichier témoin pour pouvoir pratiquer ensuite une suppression ciblée dans Captures." data-help-title="Préparer un fichier témoin"><span class="line-no">3</span><span class="line-text"><span class="function">touch</span> <span class="string">ProjetLinux/Images/Captures/image1.png</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">ProjetLinux
+├── Archives
+├── Docs
+│   ├── Cours
+│   ├── Exercices
+│   └── planification.txt
+└── Images
+    └── Captures
+        └── image1.png</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title" id="p4-s2">Déplacer un fichier puis un dossier</h3>
+<div class="section-body">
+<p>Vous allez maintenant déplacer le fichier vers <strong>Archives</strong>, puis déplacer tout le répertoire <strong>Captures</strong> à l’intérieur de <strong>Docs</strong>. La structure devient plus intéressante car on combine plusieurs manipulations vues dans le TP source.</p>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">deplacements.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-move-2" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-move-2"><div class="line" data-copy="mv ProjetLinux/Docs/planification.txt ProjetLinux/Archives" data-help="Déplace le fichier planification.txt dans le répertoire Archives." data-help-title="Déplacer le fichier vers Archives"><span class="line-no">1</span><span class="line-text"><span class="function">mv</span> <span class="string">ProjetLinux/Docs/planification.txt</span> <span class="string">ProjetLinux/Archives</span></span></div><div class="line" data-copy="mv ProjetLinux/Images/Captures ProjetLinux/Docs" data-help="Déplace le dossier Captures à l’intérieur du dossier Docs." data-help-title="Déplacer le dossier Captures"><span class="line-no">2</span><span class="line-text"><span class="function">mv</span> <span class="string">ProjetLinux/Images/Captures</span> <span class="string">ProjetLinux/Docs</span></span></div><div class="line" data-copy="tree ProjetLinux" data-help="Permet de vérifier la nouvelle organisation complète après les déplacements." data-help-title="Vérifier la structure après déplacement"><span class="line-no">3</span><span class="line-text"><span class="function">tree</span> <span class="string">ProjetLinux</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">ProjetLinux
+├── Archives
+│   └── planification.txt
+├── Docs
+│   ├── Captures
+│   │   └── image1.png
+│   ├── Cours
+│   └── Exercices
+└── Images</pre></div>
+</div>
+</div>
+<div class="proof callout spaced-block" data-proof-id="p4-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez la structure après les déplacements avec <strong>tree ProjetLinux</strong> ou une commande équivalente.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> expliquez en une ou deux phrases comment la commande <strong>mv</strong> change de rôle selon que la destination est un nouveau nom ou un dossier existant.<div class="answer-area"><textarea class="team-input answerbox-large" id="p4-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-5">
+<div class="part-header"><h2 class="part-title">Partie 5 — Supprimer correctement des fichiers et des dossiers</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p5-s1">Nettoyer la structure de façon contrôlée</h3>
+<div class="section-body">
+<p>Le TP source demande ensuite des suppressions. On les réalise ici dans un ordre logique : d’abord un simple fichier, puis un fichier archivé, puis un dossier complet. Cette étape demande de bien distinguer <strong>rm</strong> pour un fichier et <strong>rm -r</strong> pour un dossier contenant d’autres éléments.</p>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">suppression.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-delete-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-delete-1"><div class="line" data-copy="rm ProjetLinux/Docs/Captures/image1.png" data-help="Supprime uniquement le fichier image1.png. Ici, on supprime un fichier simple." data-help-title="Supprimer un fichier"><span class="line-no">1</span><span class="line-text"><span class="function">rm</span> <span class="string">ProjetLinux/Docs/Captures/image1.png</span></span></div><div class="line" data-copy="rm ProjetLinux/Archives/planification.txt" data-help="Supprime le fichier planification.txt placé dans Archives." data-help-title="Supprimer le fichier archivé"><span class="line-no">2</span><span class="line-text"><span class="function">rm</span> <span class="string">ProjetLinux/Archives/planification.txt</span></span></div><div class="line" data-copy="rm -r ProjetLinux/Docs" data-help="Supprime tout le répertoire Docs et son contenu. Cette commande est plus risquée car elle agit récursivement." data-help-title="Supprimer un dossier récursivement"><span class="line-no">3</span><span class="line-text"><span class="function">rm</span> <span class="param">-r</span> <span class="string">ProjetLinux/Docs</span></span></div><div class="line" data-copy="tree ProjetLinux" data-help="Affiche la structure restante pour valider le nettoyage demandé." data-help-title="Afficher la structure finale de ProjetLinux"><span class="line-no">4</span><span class="line-text"><span class="function">tree</span> <span class="string">ProjetLinux</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">ProjetLinux
+├── Archives
+└── Images</pre></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>Bonne pratique :</strong> avant une commande destructive comme <strong>rm -r</strong>, prenez toujours une seconde pour relire le chemin ciblé.</div>
+<div class="proof callout spaced-block" data-proof-id="p5-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez le résultat final de <strong>ProjetLinux</strong> après les suppressions demandées.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> quelle est la différence entre <strong>rm</strong> et <strong>rm -r</strong>, et pourquoi faut-il être plus prudent avec la seconde forme ?<div class="answer-area"><textarea class="team-input answerbox-large" id="p5-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-6">
+<div class="part-header"><h2 class="part-title">Partie 6 — Exercice guidé de synthèse</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p6-s1">Reproduire une nouvelle situation : MonProjet</h3>
+<div class="section-body">
+<p>Vous allez maintenant réinvestir l’ensemble des notions dans une nouvelle structure. L’idée n’est plus de recopier une seule commande, mais de combiner correctement création, renommage, déplacement, écriture et suppression.</p>
+<div class="callout spaced-block"><strong>Consignes à respecter :</strong> renommer <strong>bilan.txt</strong> en <strong>bilan_final.txt</strong>, déplacer le dossier <strong>2023</strong> dans <strong>Sauvegardes</strong>, créer un nouveau fichier <strong>resume.txt</strong> dans <strong>Rapports</strong> contenant une ligne de texte, puis supprimer le dossier <strong>Photos/2022</strong>.</div>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">monprojet_setup.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-challenge-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-challenge-1"><div class="line" data-copy="mkdir -p MonProjet/{Rapports,Photos/{2022,2023},Sauvegardes}" data-help="Crée la structure de départ du mini-défi." data-help-title="Créer la structure MonProjet"><span class="line-no">1</span><span class="line-text"><span class="function">mkdir</span> <span class="param">-p</span> <span class="string">MonProjet/{Rapports,Photos/{2022,2023},Sauvegardes}</span></span></div><div class="line" data-copy="touch MonProjet/Rapports/bilan.txt" data-help="Crée le fichier bilan.txt qui devra ensuite être renommé." data-help-title="Créer bilan.txt"><span class="line-no">2</span><span class="line-text"><span class="function">touch</span> <span class="string">MonProjet/Rapports/bilan.txt</span></span></div><div class="line" data-copy="touch MonProjet/Photos/2022/photo_a.png" data-help="Ajoute un contenu témoin dans le dossier 2022 pour que la suppression du dossier ait du sens." data-help-title="Créer un fichier dans Photos/2022"><span class="line-no">3</span><span class="line-text"><span class="function">touch</span> <span class="string">MonProjet/Photos/2022/photo_a.png</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="callout spaced-block"><strong>Guidage :</strong> pour réussir, pensez à la logique suivante : préparer la structure, renommer le fichier, déplacer le dossier, créer le nouveau fichier demandé, puis supprimer le dossier qui ne doit plus apparaître.</div>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">monprojet_transformation.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-challenge-2" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-challenge-2"><div class="line" data-copy="mv MonProjet/Rapports/bilan.txt MonProjet/Rapports/bilan_final.txt" data-help="Renomme bilan.txt en bilan_final.txt." data-help-title="Renommer le fichier bilan"><span class="line-no">1</span><span class="line-text"><span class="function">mv</span> <span class="string">MonProjet/Rapports/bilan.txt</span> <span class="string">MonProjet/Rapports/bilan_final.txt</span></span></div><div class="line" data-copy="mv MonProjet/Photos/2023 MonProjet/Sauvegardes" data-help="Déplace le dossier 2023 dans Sauvegardes." data-help-title="Déplacer le dossier 2023"><span class="line-no">2</span><span class="line-text"><span class="function">mv</span> <span class="string">MonProjet/Photos/2023</span> <span class="string">MonProjet/Sauvegardes</span></span></div><div class="line" data-copy="echo &quot;Synthèse du projet&quot; &gt; MonProjet/Rapports/resume.txt" data-help="Crée le fichier resume.txt avec une ligne de texte." data-help-title="Créer resume.txt avec du contenu"><span class="line-no">3</span><span class="line-text"><span class="function">echo</span> <span class="string">"Synthèse du projet"</span> <span class="operator">&gt;</span> <span class="string">MonProjet/Rapports/resume.txt</span></span></div><div class="line" data-copy="rm -r MonProjet/Photos/2022" data-help="Supprime le dossier Photos/2022 et son contenu." data-help-title="Supprimer Photos/2022"><span class="line-no">4</span><span class="line-text"><span class="function">rm</span> <span class="param">-r</span> <span class="string">MonProjet/Photos/2022</span></span></div><div class="line" data-copy="tree MonProjet" data-help="Affiche la structure finale pour vérifier que toutes les consignes sont respectées." data-help-title="Afficher la structure finale de MonProjet"><span class="line-no">5</span><span class="line-text"><span class="function">tree</span> <span class="string">MonProjet</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">MonProjet
+├── Photos
+├── Rapports
+│   ├── bilan_final.txt
+│   └── resume.txt
+└── Sauvegardes
+    └── 2023</pre></div>
+</div>
+</div>
+<div class="proof callout spaced-block" data-proof-id="p6-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez la structure finale de <strong>MonProjet</strong> après toutes les transformations demandées.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> parmi les commandes utilisées dans ce mini-défi, laquelle vous semble la plus délicate à exécuter sans erreur et pourquoi ?<div class="answer-area"><textarea class="team-input answerbox-large" id="p6-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+
+<section class="part" id="partie-7">
+<div class="part-header"><h2 class="part-title">Partie 7 — Recherche pratique guidée</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p7-s1">Découvrir comment copier un fichier sans le déplacer</h3>
+<div class="section-body">
+<p>Jusqu’ici, vous avez créé, renommé, déplacé et supprimé des éléments. Pour terminer la partie pratique, vous allez découvrir une action utile que nous n’avons pas encore faite dans ce labo : <strong>copier</strong> un fichier tout en conservant l’original. Cette petite recherche pratique reste simple, mais elle vous oblige à chercher une commande nouvelle et à l’utiliser correctement.</p>
+<div class="callout spaced-block"><strong>Recherche à faire :</strong> trouvez la commande Linux qui permet de copier un fichier. Vous pouvez consulter <strong>man cp</strong>, <strong>cp --help</strong> ou une source de cours fiable. L’objectif n’est pas de déplacer un fichier, mais bien d’en créer une copie.</div>
+<section class="snippet-embed">
+<section class="code-window theme-linux">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">recherche_copie.sh</div>
+<button class="copy-btn" data-copy-mode="plain" data-copy-target="linux-research-1" type="button">Copier</button>
+</div>
+<div class="code-body">
+<div class="terminal-intro">$ ~/Documents/Labo_Arborescence</div>
+<div class="code-content" id="linux-research-1"><div class="line" data-copy="man cp"><span class="line-no">1</span><span class="line-text"><span class="function">man</span> <span class="function">cp</span></span></div><div class="line" data-copy="cp --help"><span class="line-no">2</span><span class="line-text"><span class="function">cp</span> <span class="param">--help</span></span></div><div class="line" data-copy="mkdir -p MonProjet/Copies"><span class="line-no">3</span><span class="line-text"><span class="function">mkdir</span> <span class="param">-p</span> <span class="string">MonProjet/Copies</span></span></div><div class="line" data-copy="tree MonProjet"><span class="line-no">4</span><span class="line-text"><span class="function">tree</span> <span class="string">MonProjet</span></span></div></div>
+</div>
+</section>
+</section>
+<div class="callout spaced-block"><strong>Mission :</strong> après votre recherche, dupliquez <strong>MonProjet/Rapports/resume.txt</strong> sous le nom <strong>resume_copie.txt</strong>, puis copiez aussi <strong>MonProjet/Rapports/bilan_final.txt</strong> dans le dossier <strong>MonProjet/Copies</strong> en le renommant <strong>bilan_final_copie.txt</strong>. Ensuite, vérifiez le résultat avec <strong>tree MonProjet</strong>.</div>
+<div class="callout spaced-block"><strong>Indice :</strong> dans une commande de copie, on indique généralement d’abord la source, puis la destination.</div>
+<div class="resultblock">
+<div aria-label="Affichage sur écran" class="pcframe screen-m">
+<img alt="Écran PC" src="img/pc.png"/>
+<div class="pcinner"><pre class="shell resultpre">MonProjet
+├── Copies
+│   └── bilan_final_copie.txt
+├── Photos
+├── Rapports
+│   ├── bilan_final.txt
+│   ├── resume.txt
+│   └── resume_copie.txt
+└── Sauvegardes
+    └── 2023</pre></div>
+</div>
+</div>
+<div class="proof callout spaced-block" data-proof-id="p7-proof">
+<div class="proof-head"><div><strong>Capture obligatoire :</strong> montrez la structure de <strong>MonProjet</strong> après la création des deux copies demandées.</div></div>
+<div class="proof-body" tabindex="0" title="Cliquez ici puis collez une image depuis le presse-papiers avec Ctrl+V">
+<div class="proofEmpty"><button class="btnCapture proofInsertLink" type="button">Insérer</button> ici la capture demandée.<div class="proofPasteHint">ou collez une image enregistrée dans le presse-papiers avec Ctrl+V.</div></div>
+<img alt="Capture de l’étudiant" class="proofImg"/>
+<input accept="image/*" class="proofFile" hidden type="file"/>
+<div class="proofBodyActions"><button class="btnClear proofRemoveLink" type="button">retirer la capture</button></div>
+</div>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> écrivez la commande de copie que vous avez trouvée pour dupliquer <strong>resume.txt</strong>, puis expliquez en une phrase la différence entre <strong>copier</strong> et <strong>déplacer</strong>.<div class="answer-area"><textarea class="team-input answerbox-large" id="p7-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-8">
+<div class="part-header"><h2 class="part-title">Partie 8 — Bilan final</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title" id="p8-s1">Vérifier que tout le labo est complet</h3>
+<div class="section-body">
+<p>Avant l’export final, assurez-vous que toutes les preuves demandées sont bien insérées. Le tableau ci-dessous est relié automatiquement aux zones de capture du document.</p>
+<div class="table-wrap">
+<table class="capture-checklist-table">
+<thead>
+<tr><th>Étape</th><th>Preuve attendue</th><th class="check-cell">Capture insérée</th></tr>
+</thead>
+<tbody>
+<tr><td>Préparation</td><td>Terminal positionné dans le dossier de labo</td><td class="check-cell"><input class="capture-check" data-proof-target="p1-proof" disabled type="checkbox"/></td></tr>
+<tr><td>Arborescence de base</td><td>Structure initiale de ProjetLinux</td><td class="check-cell"><input class="capture-check" data-proof-target="p2-proof" disabled type="checkbox"/></td></tr>
+<tr><td>Fichier texte</td><td>Contenu affiché avec cat</td><td class="check-cell"><input class="capture-check" data-proof-target="p3-proof" disabled type="checkbox"/></td></tr>
+<tr><td>Déplacements</td><td>Structure après renommage et déplacement</td><td class="check-cell"><input class="capture-check" data-proof-target="p4-proof" disabled type="checkbox"/></td></tr>
+<tr><td>Nettoyage</td><td>Structure restante après suppression</td><td class="check-cell"><input class="capture-check" data-proof-target="p5-proof" disabled type="checkbox"/></td></tr>
+<tr><td>Synthèse</td><td>Structure finale de MonProjet</td><td class="check-cell"><input class="capture-check" data-proof-target="p6-proof" disabled type="checkbox"/></td></tr>
+<tr><td>Recherche pratique</td><td>Structure de MonProjet avec les deux copies ajoutées</td><td class="check-cell"><input class="capture-check" data-proof-target="p7-proof" disabled type="checkbox"/></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout spaced-block"><strong>À saisir :</strong> rédigez un court bilan personnel : quelle manipulation Linux maîtrisez-vous mieux après ce labo et quelle manipulation souhaitez-vous encore pratiquer ?<div class="answer-area"><textarea class="team-input answerbox-large" id="p8-answer" placeholder="Écris ici ta réponse..."></textarea></div></div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="part" id="partie-qcm">
+<div class="part-header"><h2 class="part-title">QCM de validation</h2></div>
+<div class="part-body">
+<div class="callout spaced-block qcm-intro"><strong>Consigne :</strong> répondez aux 5 questions ci-dessous pour vérifier votre compréhension des notions vues dans le TP.</div>
+<section class="section-block qcm-block" data-correct="B">
+<h3 class="section-title"><span class="qcm-badge">Question 1</span></h3>
+<div class="section-body">
+<p class="qcm-question">Quelle commande permet de créer toute l’arborescence de base de <strong>ProjetLinux</strong> en une seule fois ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="A"/><span class="qcm-option-text">ls -R ProjetLinux</span></label>
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="B"/><span class="qcm-option-text">mkdir -p ProjetLinux/{Docs/{Cours,Exercices},Images/Screenshots,Archives}</span></label>
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="C"/><span class="qcm-option-text">touch ProjetLinux/Docs/plan.txt</span></label>
+<label class="qcm-option"><input name="qcm_q1" type="radio" value="D"/><span class="qcm-option-text">tree ProjetLinux</span></label>
+</div>
+</div>
+</section>
+<section class="section-block qcm-block" data-correct="C">
+<h3 class="section-title"><span class="qcm-badge">Question 2</span></h3>
+<div class="section-body">
+<p class="qcm-question">Dans ce labo, à quoi sert la commande <strong>cat ProjetLinux/Docs/plan.txt</strong> ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="A"/><span class="qcm-option-text">À supprimer le fichier plan.txt</span></label>
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="B"/><span class="qcm-option-text">À renommer le fichier plan.txt</span></label>
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="C"/><span class="qcm-option-text">À afficher le contenu du fichier dans le terminal</span></label>
+<label class="qcm-option"><input name="qcm_q2" type="radio" value="D"/><span class="qcm-option-text">À déplacer le fichier vers Archives</span></label>
+</div>
+</div>
+</section>
+<section class="section-block qcm-block" data-correct="A">
+<h3 class="section-title"><span class="qcm-badge">Question 3</span></h3>
+<div class="section-body">
+<p class="qcm-question">Dans ce TP, quelle commande est utilisée pour renommer un fichier ou un dossier ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="A"/><span class="qcm-option-text">mv</span></label>
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="B"/><span class="qcm-option-text">pwd</span></label>
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="C"/><span class="qcm-option-text">echo</span></label>
+<label class="qcm-option"><input name="qcm_q3" type="radio" value="D"/><span class="qcm-option-text">touch</span></label>
+</div>
+</div>
+</section>
+<section class="section-block qcm-block" data-correct="D">
+<h3 class="section-title"><span class="qcm-badge">Question 4</span></h3>
+<div class="section-body">
+<p class="qcm-question">Pourquoi utilise-t-on <strong>rm -r</strong> pour supprimer <strong>ProjetLinux/Docs</strong> ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="A"/><span class="qcm-option-text">Parce que la commande rm simple ne fonctionne jamais sous Linux</span></label>
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="B"/><span class="qcm-option-text">Parce que Docs est un fichier texte</span></label>
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="C"/><span class="qcm-option-text">Parce que tree exige cette option</span></label>
+<label class="qcm-option"><input name="qcm_q4" type="radio" value="D"/><span class="qcm-option-text">Parce qu’il s’agit d’un répertoire contenant d’autres éléments</span></label>
+</div>
+</div>
+</section>
+<section class="section-block qcm-block" data-correct="B">
+<h3 class="section-title"><span class="qcm-badge">Question 5</span></h3>
+<div class="section-body">
+<p class="qcm-question">Dans l’exercice final sur <strong>MonProjet</strong>, quel élément doit être déplacé dans <strong>Sauvegardes</strong> ?</p>
+<div class="qcm-options">
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="A"/><span class="qcm-option-text">Le fichier resume.txt</span></label>
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="B"/><span class="qcm-option-text">Le dossier 2023</span></label>
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="C"/><span class="qcm-option-text">Le fichier bilan_final.txt</span></label>
+<label class="qcm-option"><input name="qcm_q5" type="radio" value="D"/><span class="qcm-option-text">Le dossier Rapports</span></label>
+</div>
+</div>
+</section>
+</div>
+</section>
+
+<section class="card" id="export">
+<h2>Exporter en PDF</h2>
+<ul class="list">
+<li>Vérifiez que toutes les captures obligatoires sont visibles dans la page.</li>
+<li>Vérifiez que vos réponses rédigées sont complètes et lisibles.</li>
+<li>Cliquez sur <strong>Exporter en PDF</strong>, puis choisissez <strong>Enregistrer en PDF</strong>.</li>
+<li>Si des captures obligatoires manquent, une alerte vous proposera soit de poursuivre, soit de revenir au labo.</li>
+</ul>
+<div aria-label="Export" class="exportbar exportbar-spaced render-export">
+<button class="actionbtn" id="exportPdf" type="button">Exporter en PDF</button>
+</div>
+<div class="callout spaced-block export-callout"><strong>Important :</strong> si une capture, une réponse ou une information n’apparaît pas dans la page avant l’export, elle ne sera pas dans le PDF.</div>
+</section>
+
+<footer class="course-footer">
+<div class="course-footer-left">Version 2026</div>
+<div class="course-footer-right">© <a class="footer-author-link" href="droits.html">Anis Ghaieb</a> — Support pédagogique original — Tous droits réservés</div>
+</footer>
+</main>
+</body>
+</html>
